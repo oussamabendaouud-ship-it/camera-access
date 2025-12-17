@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Camera Access</title>
+</head>
+<body style="text-align:center;margin-top:40px">
+
+<h3>المرجو السماح بالكاميرا والميكروفون</h3>
+<button onclick="start()">تشغيل</button>
+
+<br><br>
+<video id="video" autoplay playsinline width="300"></video>
+
+<script>
+async function start(){
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video:true,
+      audio:true
+    });
+    document.getElementById("video").srcObject = stream;
+  }catch(e){
+    alert("تم رفض الإذن");
+  }
+}
+</script>
+
+</body>
+  </html>
